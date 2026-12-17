@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  DEV ABIR BR RANK GLORY — Master Web System & Core Automation
-#  Brand: DEV ABIR GLORY | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
+#  DEV AKIB BR RANK GLORY — Master Web System & Core Automation
+#  Brand: DEV AKIB GLORY | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
 # ==============================================================================
 
 import asyncio
@@ -2500,7 +2500,7 @@ async def create_four_accounts(
     region: str,
     clan_id: str,
     count: int = 4,
-    password_prefix: str = "ABIR",
+    password_prefix: str = "AKIB",
     owner_username: Optional[str] = None,
     launch_id: Optional[str] = None,
     paid_user: Optional[str] = None,
@@ -2553,7 +2553,7 @@ async def create_four_accounts(
         bot_state.log(msg_s, "info")
 
     try:
-        _prog(f"[DEV ABIR GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
+        _prog(f"[DEV AKIB GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
         launch_meta["step"] = 2
         launch_meta["stage_text"] = f"Generating accounts · 0 of {count}"
         loop = asyncio.get_running_loop()
@@ -2716,7 +2716,7 @@ async def create_four_accounts(
             launched_acc_ids.append(acc_id_s)
             bot_state.register_account(
                 uid=acc_id_s,
-                nickname=str(a.get("name") or a.get("nickname") or f"ᴀʙɪʀ{uid_s[-4:]}"),
+                nickname=str(a.get("name") or a.get("nickname") or f"AKIB{uid_s[-4:]}"),
                 region=region,
                 level=int(a.get("level", 2) or 2),
                 exp=int(a.get("exp", 48) or 48),
@@ -2756,7 +2756,7 @@ async def create_four_accounts(
                 launch_meta["refunded"] = count - launched_count
 
         launch_meta["stage_text"] = f"Group ready · {launched_count}/{count} bots live!"
-        _prog(f"[READY] All {launched_count} DEV ABIR BR Rank Glory bots active & matchmaking!")
+        _prog(f"[READY] All {launched_count} DEV AKIB BR Rank Glory bots active & matchmaking!")
         return accounts
 
     except Exception as e:
@@ -2777,7 +2777,7 @@ async def serve_index(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>DEV AKUB GLORY CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
 
 
 async def serve_dashboard(request):
@@ -2785,7 +2785,7 @@ async def serve_dashboard(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>DEV  GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
 
 
 async def serve_login(request):
@@ -2793,7 +2793,7 @@ async def serve_login(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>DEV AKIB  GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
 
 
 async def serve_admin(request):
@@ -2801,7 +2801,7 @@ async def serve_admin(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>DEV AKIB GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
 
 
 async def api_ping(request):
@@ -3383,7 +3383,7 @@ async def api_start_guild(request):
             "progress": [],
         }
         _sync_global_creating_flag()
-        asyncio.create_task(create_four_accounts(region, guild_id, count, "ABIR", owner_username=owner_clean, launch_id=launch_id))
+        asyncio.create_task(create_four_accounts(region, guild_id, count, "AKIB", owner_username=owner_clean, launch_id=launch_id))
         return aiohttp.web.json_response({"ok": True, "credits_left": 999999, "launch_id": launch_id})
 
     # Reserve credits in memory ONLY — actual deduction happens AFTER all bots launch successfully
@@ -3411,7 +3411,7 @@ async def api_start_guild(request):
     }
     _sync_global_creating_flag()
     asyncio.create_task(create_four_accounts(
-        region, guild_id, count, "ABIR",
+        region, guild_id, count, "AKIB",
         owner_username=owner_clean,
         launch_id=launch_id,
         paid_user=s["username"],
@@ -4292,7 +4292,7 @@ async def api_admin_create_coupon(request):
         codes = []
         now_t = time.time()
         for _ in range(count):
-            code = "ABIR-" + secrets.token_hex(4).upper()
+            code = "AKIB-" + secrets.token_hex(4).upper()
             coupons[code] = {"credits": credits, "created": now_t, "used_by": None}
             codes.append(code)
         save_coupons(coupons)
@@ -4664,7 +4664,7 @@ def create_web_app() -> aiohttp.web.Application:
 
 async def main():
     print_colored("========================================================", Colors.MAGENTA)
-    print_colored("        D E V   A B I R   B R   G L O R Y               ", Colors.MAGENTA)
+    print_colored("        D E V   A K I B   B R   G L O R Y               ", Colors.MAGENTA)
     print_colored("        Modern Web System - Free Fire Automation        ", Colors.CYAN)
     print_colored("========================================================", Colors.MAGENTA)
 
@@ -4779,4 +4779,4 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        print_warning("DEV ABIR GLORY Web System stopped.")
+        print_warning("DEV AKIB GLORY Web System stopped.")
